@@ -65,23 +65,3 @@ export function SocialIcons({ className = '' }) {
     </ul>
   )
 }
-
-const SHORT = { x: 'X', email: 'Email' }
-
-// Footer dock: brand-coloured app tiles that magnify like a desktop dock
-export function SocialDock() {
-  const items = [...channels(), { id: 'phone', name: 'Call', handle: PROFILE.phoneDisplay, href: telLink }]
-  return (
-    <ul className="dock" aria-label="Social links">
-      {items.map((c) => (
-        <li key={c.id} className="dock-li">
-          <a className={`dock-i dock-${c.id}`} href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener' } : {})} aria-label={`${c.name}: ${c.handle}`}>
-            <span className="dock-tip" aria-hidden="true">{c.handle}</span>
-            <span className="dock-tile" aria-hidden="true">{LOGOS[c.id]}</span>
-            <span className="dock-name" aria-hidden="true">{SHORT[c.id] || c.name}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}

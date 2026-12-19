@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FAQ, PROFILE, waLink, telLink, ESTIMATOR } from '../data.js'
 import { Clip, reduceMotion } from './media.jsx'
-import { SocialDock } from './Social.jsx'
+import { SocialIcons } from './Social.jsx'
 import Reach from './Reach.jsx'
 import BrandMark, { Glyph } from './Mark.jsx'
 
@@ -133,13 +133,6 @@ export function Footer() {
           {[0, 1].map((k) => <span key={k}>{PROFILE.name}<i>✦</i>Video editor<i>✦</i></span>)}
         </div>
       </div>
-      <div className="wrap foot-social">
-        <div className="foot-social-copy">
-          <h3>Find {PROFILE.first} where you scroll</h3>
-          <p>New edits land here first. Tap any icon to follow or say hi.</p>
-        </div>
-        <SocialDock />
-      </div>
       <div className="wrap foot-grid">
         <div className="foot-brand">
           <a className="brand" href="#top"><BrandMark />{PROFILE.name}</a>
@@ -150,7 +143,7 @@ export function Footer() {
         </nav>
         <div className="foot-contact">
           <a className="foot-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
-          {PROFILE.socials?.email && <a className="foot-mail" href={`mailto:${PROFILE.socials.email}`}>{PROFILE.socials.email}</a>}
+          <SocialIcons />
         </div>
       </div>
       <div className="wrap foot-bottom">
