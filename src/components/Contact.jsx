@@ -6,9 +6,16 @@ export function Faq() {
   return (
     <section className="band" id="faq">
       <div className="wrap faq-grid">
-        <div className="sec-head">
-          <h2>Questions clients ask</h2>
-          <p>Anything else, just ask on WhatsApp.</p>
+        <div className="faq-side">
+          <div className="sec-head">
+            <h2>Questions clients ask</h2>
+            <p>The things people usually want to know before sending footage.</p>
+          </div>
+          <div className="faq-cta">
+            <span className="wa-avatar" aria-hidden="true">A</span>
+            <p><strong>Still have a question?</strong> Ask {PROFILE.first} directly on WhatsApp or call {PROFILE.phoneDisplay}.</p>
+            <a className="btn btn-lime btn-sm" href={waLink(`Hi ${PROFILE.first}, I have a question before I send my footage.`)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+          </div>
         </div>
         <div className="faq">
           {FAQ.map((f, i) => (
@@ -94,10 +101,30 @@ export function Contact({ form, setForm }) {
 export function Footer() {
   return (
     <footer className="foot">
-      <div className="wrap foot-inner">
+      <div className="foot-marquee" aria-hidden="true">
+        <div className="foot-track">
+          {[0, 1].map((k) => <span key={k}>{PROFILE.name}<i>✦</i>Video editor<i>✦</i></span>)}
+        </div>
+      </div>
+      <div className="wrap foot-grid">
+        <div className="foot-brand">
+          <a className="brand" href="#top"><span className="brand-mark">A</span>{PROFILE.name}</a>
+          <p>Reels, YouTube, podcasts, wedding films, ads and music videos, edited with care for pacing, colour and sound.</p>
+        </div>
+        <nav className="foot-links" aria-label="Footer">
+          <a href="#work">Work</a><a href="#reel">Showreel</a><a href="#services">Services</a><a href="#packages">Pricing</a><a href="#faq">FAQ</a>
+        </nav>
+        <div className="foot-contact">
+          <a className="foot-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
+          <a href={waLink(`Hi ${PROFILE.first}, I have a video to edit.`)} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div className="wrap foot-bottom">
         <span>© {new Date().getFullYear()} {PROFILE.name}</span>
-        <a href={telLink}>{PROFILE.phoneDisplay}</a>
-        <a href="#top">Back to top</a>
+        <a className="foot-top" href="#top">
+          Back to top
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        </a>
       </div>
     </footer>
   )

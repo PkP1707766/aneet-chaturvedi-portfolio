@@ -1,4 +1,26 @@
+import { useEffect, useRef, useState } from 'react'
 import { ESTIMATOR, PACKAGES, waLink } from '../data.js'
+import { reduceMotion, spot } from './media.jsx'
+
+// Number that rolls to its new value
+function Roll({ value, format }) {
+  const [shown, setShown] = useState(value)
+  const from = useRef(value)
+  useEffect(() => {
+    if (reduceMotion()) { setShown(value); from.current = value; return }
+    const a = from.current, t0 = performance.now()
+    let raf
+    const step = (now) => {
+      const k = Math.min((now - t0) / 450, 1), e = 1 - (1 - k) ** 3
+      const v = a + (value - a) * e
+      setShown(v); from.current = v
+      if (k < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [value])
+  return <span className="tnum">{format(shown)}</span>
+}
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN')
 const round = (n) => Math.round(n / 100) * 100
@@ -37,7 +59,7 @@ export default function Packages({ quote, setQuote }) {
         </div>
         <div className="pkgs">
           {PACKAGES.map((p) => (
-            <article key={p.name} className={`pkg ${p.featured ? 'is-featured' : ''}`}>
+            <article key={p.name} className={`pkg ${p.featured ? 'is-featured' : ''}`} onPointerMove={spot}>
               {p.featured && <span className="pkg-flag">Most booked</span>}
               <h3>{p.name}</h3>
               <p className="pkg-for">{p.for}</p>
@@ -92,9 +114,10 @@ export default function Packages({ quote, setQuote }) {
               </div>
             </fieldset>
           </div>
-          <aside className="est-out" aria-live="polite">
+          <aside className="est-out">
+            <span className="sr-only" aria-live="polite">Estimated price {inr(low)} to {inr(high)}</span>
             <p>Estimated price</p>
-            <p className="est-price">{inr(low)}<span>to</span>{inr(high)}</p>
+            <p className="est-price"><Roll value={low} format={inr} /><span>to</span><Roll value={high} format={inr} /></p>
             <p className="est-note">The final price depends on how much raw footage there is. Send the brief and you’ll get an exact quote.</p>
             <a className="btn btn-lime btn-wide" href={waLink(brief)} target="_blank" rel="noopener">Send this brief on WhatsApp</a>
           </aside>

@@ -457,10 +457,119 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lime); margin
 @keyframes zoomIn { from { transform: scale(.9); opacity: .4; border-radius: 40px } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .sec-head, .card, .svc-card, .pkg, .steps li, .promises li, .faq details, .about-copy h2, .est, .msg, .grade-copy, .contact-copy {
+    .sec-head, .card, .svc-card, .pkg, .steps .step, .promises li, .faq details, .est, .msg, .grade-copy, .contact-copy, .faq-cta, .foot-grid {
       animation: riseIn linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
     }
     .nle, .compare, .about-media { animation: zoomIn linear both; animation-timeline: view(); animation-range: entry 0% cover 35% }
     .hero-inner { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0 85vh }
   }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+
+/* Headings: wipe in like a video transition */
+@keyframes wipe { from { clip-path: inset(-12% 100% -25% 0) } to { clip-path: inset(-12% 0 -25% 0) } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sec-head h2, .about-copy h2, .grade-copy h2, .contact h2, .tk-head h2 { animation: wipe linear both; animation-timeline: view(); animation-range: entry 10% cover 38% }
+    .about-media video { animation: aboutPar linear both; animation-timeline: view(); animation-range: cover 0% cover 100% }
+  }
+}
+@keyframes aboutPar { from { transform: scale(1.2) translateY(-5%) } to { transform: scale(1.04) translateY(4%) } }
+
+/* About: viewfinder over the clip, icon cards with a pointer light */
+.about-vf { position: absolute; inset: 16px; pointer-events: none }
+.about-vf .c { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(255,255,255,.8) }
+.about-vf .c-tl { top: 0; left: 0; border-width: 2px 0 0 2px }
+.about-vf .c-tr { top: 0; right: 0; border-width: 2px 2px 0 0 }
+.about-vf .c-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px }
+.about-vf .c-br { bottom: 0; right: 0; border-width: 0 2px 2px 0 }
+.about-rec { position: absolute; top: 10px; left: 38px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700 }
+.about-focus { position: absolute; left: 50%; top: 46%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 1.5px solid var(--lime); border-radius: 4px; animation: focus 3s ease-in-out infinite }
+@keyframes focus { 0%, 100% { transform: scale(1.25); opacity: 0 } 20% { transform: scale(1); opacity: 1 } 70% { opacity: 1 } }
+.about-badge { left: auto; right: 40px; bottom: 40px; z-index: 1 }
+.promises li { position: relative; overflow: hidden; transition: border-color .3s, transform .3s }
+.promises li::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(220px circle at var(--mx, -200px) var(--my, -200px), rgba(212,255,58,.14), transparent 65%) }
+.promises li:hover { border-color: rgba(212,255,58,.45); transform: translateY(-3px) }
+.pr-icon { width: 30px; height: 30px; fill: none; stroke: var(--lime); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px }
+
+/* Work cards: play button, playback bar, glow */
+.card-media { transition: border-color .3s, box-shadow .4s }
+.card:hover .card-media { border-color: rgba(212,255,58,.55); box-shadow: 0 20px 50px -20px rgba(212,255,58,.35) }
+.card-play { position: absolute; z-index: 1; left: 50%; top: 50%; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transform: scale(.7); opacity: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .3s, background-color .3s }
+.card-play svg { width: 26px; fill: #fff; margin-left: 3px }
+.card:hover .card-play, .card:focus-visible .card-play { transform: none; opacity: 1 }
+.card:hover .card-play { background: var(--lime); border-color: var(--lime) }
+.card:hover .card-play svg { fill: var(--on-lime) }
+.card-bar { position: absolute; z-index: 1; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--lime); transform-origin: left; transform: scaleX(0) }
+.card:hover .card-bar { animation: bar 9s linear forwards }
+@keyframes bar { to { transform: scaleX(1) } }
+@media (hover: none) { .card-play { opacity: .9; transform: scale(.8) } }
+
+/* Packages: pointer light, shimmering featured card */
+.pkg { overflow: hidden; isolation: isolate; transition: border-color .3s, transform .35s cubic-bezier(.2,.7,.2,1) }
+.pkg::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(300px circle at var(--mx, -300px) var(--my, -300px), rgba(212,255,58,.12), transparent 65%) }
+.pkg:not(.is-featured):hover { border-color: rgba(212,255,58,.4); transform: translateY(-6px) }
+.pkg.is-featured { overflow: visible; animation: pkgGlow 4s ease-in-out infinite }
+.pkg.is-featured::before { background: radial-gradient(300px circle at var(--mx, -300px) var(--my, -300px), rgba(255,255,255,.45), transparent 65%); border-radius: inherit }
+.pkg.is-featured::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.5) 50%, transparent 58%) 0 0 / 260% 100% no-repeat; mix-blend-mode: soft-light; animation: sheen 4.5s ease-in-out infinite }
+@keyframes sheen { 0%, 35% { background-position: 120% 0 } 75%, 100% { background-position: -40% 0 } }
+@keyframes pkgGlow { 50% { box-shadow: 0 30px 80px -20px rgba(212,255,58,.6), 0 0 0 6px rgba(212,255,58,.12) } }
+
+/* Process: rail fills and steps light up as you scroll */
+.steps { position: relative; view-timeline-name: --steps }
+.steps .steps-rail { position: absolute; left: 18px; top: 40px; bottom: 40px; width: 2px; padding: 0; border: 0; background: rgba(255,255,255,.1); display: block }
+.steps .steps-rail i { display: block; height: 100%; background: var(--lime); transform-origin: top; transform: scaleY(1); box-shadow: 0 0 12px var(--lime) }
+.step-dot { position: relative; z-index: 1; background: var(--bg) }
+@keyframes railFill { from { transform: scaleY(0) } }
+@keyframes dotOn { from { background: var(--bg); color: var(--lime) } to { background: var(--lime); color: var(--on-lime); box-shadow: 0 0 0 6px rgba(212,255,58,.15) } }
+@keyframes barGrow { from { clip-path: inset(0 100% 0 0 round 8px) } to { clip-path: inset(0 0 0 0 round 8px) } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps .steps-rail i { animation: railFill linear both; animation-timeline: --steps; animation-range: entry 60% exit 40% }
+    .step .step-dot { animation: dotOn linear both; animation-timeline: view(); animation-range: entry 80% cover 45% }
+    .step .step-bar { animation: barGrow linear both; animation-timeline: view(); animation-range: entry 70% cover 48% }
+  }
+}
+@media (max-width: 700px) { .steps .steps-rail { display: none } }
+
+/* FAQ: sticky side with a help card, smooth answers */
+:root { interpolate-size: allow-keywords }
+.faq-side { display: grid; gap: 26px; align-content: start; position: sticky; top: 100px }
+.faq-side .sec-head { margin: 0 }
+.faq-side h2 { font-size: clamp(34px, 4vw, 54px) }
+.faq-cta { display: grid; gap: 14px; justify-items: start; padding: 22px; border-radius: 20px; background: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(16px) }
+.faq-cta p { color: var(--ink-2); font-size: 15.5px }
+.faq-cta strong { display: block; color: var(--ink); font-family: var(--display); font-size: 19px; margin-bottom: 4px }
+.faq summary { transition: color .2s }
+.faq summary:hover { color: var(--lime) }
+.faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .4s cubic-bezier(.2,.7,.2,1), content-visibility .4s allow-discrete }
+.faq details[open]::details-content { block-size: auto }
+@media (max-width: 860px) { .faq-side { position: static; margin-bottom: 24px } }
+
+/* Footer */
+.foot { padding: 0 0 96px; border-top: 1px solid var(--line); overflow: hidden; background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(212,255,58,.07), transparent 70%) }
+.foot-marquee { padding: clamp(28px, 5vw, 60px) 0 clamp(20px, 4vw, 44px); border-bottom: 1px solid var(--line) }
+.foot-track { display: flex; width: max-content; animation: marq 40s linear infinite }
+.foot-track span { display: flex; align-items: center; gap: .35em; padding-right: .35em; font-family: var(--display); font-weight: 800; font-size: clamp(56px, 11vw, 170px); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.35); transition: color .4s }
+.foot-marquee:hover .foot-track span { color: var(--lime); -webkit-text-stroke-color: var(--lime) }
+.foot-track i { font-style: normal; font-size: .35em; color: var(--lime); -webkit-text-stroke: 0 }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 40px 0 }
+.foot-brand { display: grid; gap: 14px; justify-items: start }
+.foot-brand .brand { margin: 0 }
+.foot-brand p { color: var(--ink-2); max-width: 30em; font-size: 15px }
+.foot-links { display: grid; gap: 6px; align-content: start }
+.foot-links a, .foot-contact a { text-decoration: none; color: var(--ink); font-weight: 600; width: fit-content; min-height: 32px; display: inline-flex; align-items: center; transition: color .2s }
+.foot-links a:hover, .foot-contact a:hover { color: var(--lime) }
+.foot-contact { display: grid; gap: 6px; align-content: start }
+.foot-contact .foot-phone { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--lime) }
+.foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px }
+.foot-top { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600 }
+.foot-top svg { width: 40px; height: 40px; padding: 10px; border-radius: 50%; border: 1px solid var(--line); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: background-color .2s, transform .3s }
+.foot-top:hover svg { background: var(--lime); color: var(--on-lime); stroke: var(--on-lime); transform: translateY(-3px) }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .foot-brand { grid-column: 1 / -1 } }
+.foot-brand .brand { color: var(--ink) }
+.steps .steps-rail { top: 62px; bottom: 62px }
+.card-play svg { height: 26px }
+.foot-contact .foot-phone { white-space: nowrap; font-size: clamp(18px, 5.2vw, 22px) }
+@media (max-width: 760px) { .foot-contact { grid-column: 1 / -1 } }

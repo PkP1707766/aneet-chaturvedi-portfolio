@@ -56,3 +56,11 @@ export function Clip({ clip, res = 360, className = '', hover = false, active = 
     </span>
   )
 }
+
+// Pointer spotlight: sets --mx / --my on the element (mouse only)
+export function spot(e) {
+  if (e.pointerType !== 'mouse') return
+  const c = e.currentTarget, r = c.getBoundingClientRect()
+  c.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  c.style.setProperty('--my', `${e.clientY - r.top}px`)
+}

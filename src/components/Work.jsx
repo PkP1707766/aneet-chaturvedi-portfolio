@@ -80,9 +80,11 @@ export default function Work() {
         </div>
         <div className="grid">
           {list.map((p, i) => (
-            <button key={p.id} className={`card ${ratioClass(p.ratio)}`} onClick={() => setOpen(i)} data-cursor="Play">
+            <button key={p.id} className={`card ${ratioClass(p.ratio)}`} onClick={() => setOpen(i)}>
               <span className="card-media">
                 <Clip clip={p.clip} hover />
+                <span className="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" /></svg></span>
+                <span className="card-bar" aria-hidden="true" />
                 <span className="card-len tnum">{p.length}</span>
                 <span className="card-ratio">{p.ratio}</span>
               </span>

@@ -109,10 +109,10 @@ export const TOOLS = [
 ]
 
 export const PROMISES = [
-  { t: 'Updates on WhatsApp', d: 'Previews and changes happen in one chat, no long email threads.' },
-  { t: 'Every format', d: '16:9, 9:16 and 1:1 exports in 1080p or 4K, ready for each platform.' },
-  { t: 'Fixed revisions', d: 'You know upfront how many rounds of changes are included.' },
-  { t: 'Rush delivery', d: '24 or 48-hour turnaround when your launch can’t wait.' },
+  { icon: 'chat', t: 'Updates on WhatsApp', d: 'Previews and changes happen in one chat, no long email threads.' },
+  { icon: 'frames', t: 'Every format', d: '16:9, 9:16 and 1:1 exports in 1080p or 4K, ready for each platform.' },
+  { icon: 'loop', t: 'Fixed revisions', d: 'You know upfront how many rounds of changes are included.' },
+  { icon: 'bolt', t: 'Rush delivery', d: '24 or 48-hour turnaround when your launch can’t wait.' },
 ]
 
 // Apne rates yahan set karo (₹)
