@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROFILE, waLink } from '../data.js'
+import BrandMark from './Mark.jsx'
 
 const LINKS = [['#work', 'Work'], ['#reel', 'Showreel'], ['#grading', 'Colour'], ['#services', 'Services'], ['#packages', 'Pricing'], ['#contact', 'Contact']]
 
@@ -20,7 +21,7 @@ export default function Nav() {
   return (
     <nav className={`nav ${solid || open ? 'is-solid' : ''}`}>
       <div className="wrap nav-inner">
-        <a className="brand" href="#top"><span className="brand-mark">A</span>{PROFILE.name}</a>
+        <a className="brand" href="#top"><BrandMark />{PROFILE.name}</a>
         <ul className={`nav-links ${open ? 'is-open' : ''}`}>
           {LINKS.map(([h, l]) => <li key={h}><a href={h} onClick={() => setOpen(false)}>{l}</a></li>)}
         </ul>

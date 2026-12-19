@@ -3,6 +3,7 @@ import { FAQ, PROFILE, waLink, telLink, ESTIMATOR } from '../data.js'
 import { Clip, reduceMotion } from './media.jsx'
 import { SocialIcons } from './Social.jsx'
 import Reach from './Reach.jsx'
+import BrandMark from './Mark.jsx'
 
 const LINES = [
   'Your wedding, cut like a feature film.',
@@ -134,7 +135,7 @@ export function Footer() {
       </div>
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <a className="brand" href="#top"><span className="brand-mark">A</span>{PROFILE.name}</a>
+          <a className="brand" href="#top"><BrandMark />{PROFILE.name}</a>
           <p>Reels, YouTube, podcasts, wedding films, ads and music videos, edited with care for pacing, colour and sound.</p>
         </div>
         <nav className="foot-links" aria-label="Footer">

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { PROFILE, telLink } from '../data.js'
 import { reduceMotion } from './media.jsx'
 import { LOGOS, channels } from './Social.jsx'
+import { Glyph } from './Mark.jsx'
 
 // 3D tilt + pointer light for every tile (mouse only)
 function tilt(e) {
@@ -68,7 +69,7 @@ export default function Reach({ copy, copied }) {
       <div className="rt rt-call" {...tileProps}>
         <span className="rt-light" aria-hidden="true" />
         <div className="call-top">
-          <span className="call-avatar" aria-hidden="true"><i /><i /><i />A</span>
+          <span className="call-avatar" aria-hidden="true"><i /><i /><i /><Glyph rec={false} /></span>
           <div className="call-who">
             <small>Incoming call</small>
             <strong>{PROFILE.name}</strong>
@@ -107,7 +108,7 @@ export default function Reach({ copy, copied }) {
             <Go />
           </span>
           <span className="ig-profile" aria-hidden="true">
-            <span className="ig-ring"><span>A</span></span>
+            <span className="ig-ring"><span><Glyph rec={false} /></span></span>
             <span className="ig-grid"><i /><i /><i /><i /><i /><i /></span>
           </span>
           <span className="rt-cta">See the latest reels</span>
