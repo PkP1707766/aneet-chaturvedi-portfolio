@@ -98,7 +98,15 @@ export const SERVICES = [
     text: 'Log footage graded to a cinematic look, skin tones fixed, audio cleaned, levelled and mixed for phones and TVs.' },
 ]
 
-export const TOOLS = ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition', 'Photoshop', 'CapCut']
+// Toolkit section: har software kis kaam me aata hai. icon: pr | ae | resolve | au | ps | capcut
+export const TOOLS = [
+  { name: 'Premiere Pro', icon: 'pr', use: 'The main edit: story, multicam, pacing and captions.' },
+  { name: 'After Effects', icon: 'ae', use: 'Motion graphics, kinetic titles, tracking and clean-up VFX.' },
+  { name: 'DaVinci Resolve', icon: 'resolve', use: 'Colour grading: log conversion, skin tones and cinematic looks.' },
+  { name: 'Audition', icon: 'au', use: 'Dialogue clean-up, noise removal, music ducking and the final mix.' },
+  { name: 'Photoshop', icon: 'ps', use: 'Thumbnails, posters and frame-by-frame touch-ups.' },
+  { name: 'CapCut', icon: 'capcut', use: 'Fast vertical edits with trending effects and auto-captions.' },
+]
 
 export const PROMISES = [
   { t: 'Updates on WhatsApp', d: 'Previews and changes happen in one chat, no long email threads.' },

@@ -139,7 +139,7 @@ p { margin: 0 }
 @keyframes marq { to { transform: translateX(-50%) } }
 
 /* Bands */
-.band { padding: clamp(80px, 11vw, 150px) 0; position: relative }
+.band { padding: clamp(64px, 8vw, 116px) 0; position: relative }
 .sec-head { display: grid; gap: 16px; max-width: 46em; margin-bottom: clamp(30px, 4vw, 48px) }
 .sec-head p { color: var(--ink-2); font-size: 17.5px; max-width: 38em }
 .sample-note { font-size: 13.5px; color: var(--ink-2); margin-top: 8px }
@@ -251,13 +251,14 @@ p { margin: 0 }
 .cmp-tag { position: absolute; top: 14px; z-index: 1; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 6px; background: rgba(0,0,0,.6); pointer-events: none }
 .cmp-tag-l { left: 14px }
 .cmp-tag-r { right: 14px; color: var(--lime) }
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3 }
+.compare { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none }
+.compare .cmp-range { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .cmp-handle { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--lime); pointer-events: none; z-index: 2 }
 .cmp-handle i { position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 30px rgba(212,255,58,.5) }
 .cmp-handle i::before, .cmp-handle i::after { content: ''; position: absolute; top: 50%; margin-top: -6px; border: 6px solid transparent }
 .cmp-handle i::before { left: 8px; border-right-color: var(--on-lime) }
 .cmp-handle i::after { right: 8px; border-left-color: var(--on-lime) }
-.compare:has(input:focus-visible) .cmp-handle i { outline: 3px solid #fff; outline-offset: 3px }
+.compare:has(.cmp-range:focus-visible) .cmp-handle i { outline: 3px solid #fff; outline-offset: 3px }
 @media (max-width: 860px) { .grade-grid { grid-template-columns: minmax(0, 1fr) } .compare { order: -1 } }
 
 /* Services */
@@ -272,10 +273,6 @@ p { margin: 0 }
 .svc-body h3 { font-size: 26px; font-weight: 800 }
 .svc-body p { color: rgba(255,255,255,.8); font-size: 15.5px }
 .svc-link { font-weight: 600; font-size: 15px; color: var(--lime); text-underline-offset: 4px; min-height: 32px; display: inline-flex; align-items: center }
-.tools { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 24px 28px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line) }
-.tools p { color: var(--ink-2); font-weight: 600 }
-.tools ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px }
-.tools li { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); font-family: var(--display); font-weight: 700; font-size: 16px }
 @media (max-width: 1000px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 640px) { .svc { grid-template-columns: minmax(0, 1fr) } .svc-card { min-height: 330px } }
 
@@ -389,4 +386,81 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lime); margin
   #work .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 6px; scrollbar-width: none }
   #work .chips::-webkit-scrollbar { display: none }
   #work .chip { flex: none }
+}
+
+/* Grade slider extras */
+.cmp-handle { box-shadow: 0 0 18px rgba(212,255,58,.7) }
+.cmp-handle i { animation: knob 2.2s ease-in-out infinite }
+.compare.is-moved .cmp-handle i { animation: none }
+@keyframes knob { 50% { box-shadow: 0 0 0 10px rgba(212,255,58,.18), 0 0 30px rgba(212,255,58,.5) } }
+.cmp-hint { position: absolute; left: 50%; bottom: 16px; z-index: 2; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.62); backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .4s }
+.compare.is-moved .cmp-hint { opacity: 0 }
+
+/* Contact: the number always fits its column */
+.contact-copy { container-type: inline-size }
+.big-phone { font-size: clamp(22px, 7cqi, 60px) }
+.wa-preview { margin-top: 10px; border-radius: 16px; padding: 12px; background: #0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff' fill-opacity='.05'/%3E%3C/svg%3E"); border: 1px solid rgba(255,255,255,.08) }
+.wa-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08) }
+.wa-head strong { display: block; font-size: 14px }
+.wa-head small { display: block; color: var(--ink-2); font-size: 13px }
+.wa-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--on-lime); font-family: var(--display); font-weight: 800; flex: none }
+.wa-bubble { position: relative; margin-left: auto; max-width: 92%; width: fit-content; padding: 8px 12px 20px; border-radius: 12px 12px 4px 12px; background: #005c4b; color: #e9fde6; font-size: 14.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 120px }
+.wa-meta { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: rgba(233,253,230,.65) }
+.wa-meta i { font-style: normal; color: #53bdeb; margin-left: 3px; letter-spacing: -3px }
+
+/* Toolkit: pinned scroll section with glass cards */
+.toolkit { position: relative; height: 300vh; --p: 0 }
+.tk-sticky { position: sticky; top: 0; height: 100vh; min-height: 640px; overflow: hidden; display: grid; grid-template-rows: auto auto auto; align-content: center; gap: clamp(18px, 3.5vh, 34px); padding: 84px 0 28px; isolation: isolate }
+.tk-orb { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none }
+.tk-orb-1 { width: 520px; height: 520px; background: #8a3dff; left: -120px; top: 12%; transform: translate(calc(var(--p) * 60vw), calc(var(--p) * -10vh)) }
+.tk-orb-2 { width: 440px; height: 440px; background: #ff7a2f; right: -100px; bottom: -80px; transform: translate(calc(var(--p) * -50vw), calc(var(--p) * -20vh)) }
+.tk-orb-3 { width: 360px; height: 360px; background: #1fb8ff; left: 40%; top: -120px; opacity: .4; transform: translateX(calc(var(--p) * -30vw)) }
+.tk-word { position: absolute; z-index: -1; left: 0; bottom: 2vh; font-family: var(--display); font-weight: 800; font-size: 26vw; line-height: .8; letter-spacing: -0.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.08); transform: translateX(calc(var(--p) * -42vw)); pointer-events: none }
+.tk-head { display: grid; gap: 12px }
+.tk-head h2 { font-size: clamp(34px, 4.2vw, 58px); max-width: 15ch }
+.tk-head p { max-width: 40em }
+.tk-head p { color: var(--ink-2); font-size: 17.5px }
+.tk-viewport { overflow: hidden; padding: 16px 0 }
+.tk-track { list-style: none; margin: 0; display: flex; gap: 22px; width: max-content; padding: 0 max(20px, (100vw - 1280px) / 2 + 20px); will-change: transform }
+.tk-card { position: relative; width: clamp(270px, 24vw, 340px); min-height: min(330px, 42vh); padding: 26px; border-radius: 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+  background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 60%);
+  border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.18);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease, border-color .3s }
+.tk-card::before { content: ''; position: absolute; z-index: -1; width: 220px; height: 220px; right: -70px; top: -70px; border-radius: 50%; background: var(--glow); filter: blur(60px); opacity: .45; transition: opacity .3s }
+.tk-card:hover { border-color: color-mix(in srgb, var(--glow) 60%, transparent) }
+.tk-card:hover::before { opacity: .8 }
+.tk-shine { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(260px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.16), transparent 60%) }
+.tk-icon { width: 76px; height: 76px; border-radius: 18px; display: grid; place-items: center; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em; box-shadow: 0 0 40px -6px var(--glow); flex: none }
+.tk-icon svg { width: 54px; height: 54px }
+.tk-resolve { background: #14151a; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), 0 0 40px -6px var(--glow) }
+.tk-capcut { background: #000; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3), 0 0 40px -10px #fff }
+.tk-n { margin-top: auto; font-size: 13px; color: var(--ink-2); font-weight: 600 }
+.tk-card h3 { font-size: 26px; font-weight: 800 }
+.tk-card p { color: rgba(255,255,255,.78); font-size: 15.5px }
+.tk-progress { height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden }
+.tk-progress i { display: block; height: 100%; background: var(--lime); transform-origin: left; transform: scaleX(var(--p)) }
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .toolkit { height: auto }
+  .tk-sticky { position: relative; height: auto; min-height: 0; padding: clamp(64px, 8vw, 116px) 0 }
+  .tk-viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none }
+  .tk-viewport::-webkit-scrollbar { display: none }
+  .tk-track { padding: 0 20px }
+  .tk-card { scroll-snap-align: center; min-height: 290px }
+  .tk-progress { display: none }
+  .tk-word { font-size: 40vw; transform: none }
+}
+
+/* Scroll-linked motion (browsers that support it; elsewhere everything is simply visible) */
+@keyframes riseIn { from { opacity: 0; transform: translateY(56px) scale(.97) } }
+@keyframes heroOut { to { opacity: 0; transform: translateY(-90px) scale(.95); filter: blur(6px) } }
+@keyframes zoomIn { from { transform: scale(.9); opacity: .4; border-radius: 40px } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sec-head, .card, .svc-card, .pkg, .steps li, .promises li, .faq details, .about-copy h2, .est, .msg, .grade-copy, .contact-copy {
+      animation: riseIn linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .nle, .compare, .about-media { animation: zoomIn linear both; animation-timeline: view(); animation-range: entry 0% cover 35% }
+    .hero-inner { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0 85vh }
+  }
 }

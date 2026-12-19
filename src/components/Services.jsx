@@ -1,4 +1,4 @@
-import { SERVICES, TOOLS, PROCESS, PROMISES, PROFILE, waLink } from '../data.js'
+import { SERVICES, PROCESS, PROMISES, PROFILE, waLink } from '../data.js'
 import { Clip } from './media.jsx'
 
 export function Marquee() {
@@ -56,10 +56,6 @@ export function Services() {
             </li>
           ))}
         </ul>
-        <div className="tools">
-          <p>Software I work in</p>
-          <ul>{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul>
-        </div>
       </div>
     </section>
   )

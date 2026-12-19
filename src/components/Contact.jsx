@@ -49,7 +49,7 @@ export function Contact({ form, setForm }) {
       <Clip clip={4632} res={720} className="contact-bg" />
       <span className="contact-shade" />
       <div className="wrap contact-grid">
-        <div>
+        <div className="contact-copy">
           <h2>Footage ready? Let’s cut it.</h2>
           <p className="contact-lede">Footage bhejo, baaki mujh pe chhodo. Call or WhatsApp with what you shot and when you need it back.</p>
           <a className="big-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
@@ -79,6 +79,10 @@ export function Contact({ form, setForm }) {
           </select>
           <label htmlFor="c-msg">About the project</label>
           <textarea id="c-msg" rows="4" value={f.msg} onChange={set('msg')} placeholder="Footage length, deadline, a reference video link…" />
+          <div className="wa-preview" aria-live="polite">
+            <p className="wa-head"><span className="wa-avatar">A</span><span><strong>{PROFILE.name}</strong><small>Preview of your message</small></span></p>
+            <p className="wa-bubble">{text}<span className="wa-meta">now <i aria-hidden="true">✓✓</i></span></p>
+          </div>
           <a className="btn btn-lime btn-wide" href={waLink(text)} target="_blank" rel="noopener">Send on WhatsApp</a>
           <p className="form-note">Opens WhatsApp with your message filled in, ready to send.</p>
         </form>

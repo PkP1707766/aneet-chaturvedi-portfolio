@@ -4,6 +4,7 @@ import Hero, { Loader } from './components/Hero.jsx'
 import Work from './components/Work.jsx'
 import Reel from './components/Reel.jsx'
 import Grade from './components/Grade.jsx'
+import Toolkit from './components/Toolkit.jsx'
 import { Marquee, About, Services, Process } from './components/Services.jsx'
 import Packages, { DEFAULT_QUOTE } from './components/Packages.jsx'
 import { Faq, Contact, Footer, Fab, DEFAULT_FORM } from './components/Contact.jsx'
@@ -30,6 +31,7 @@ export default function App({ initial = {} }) {
         <Reel />
         <Grade />
         <Services />
+        <Toolkit />
         <Packages quote={quote} setQuote={setQuote} />
         <Process />
         <Faq />
