@@ -3,7 +3,7 @@ import { FAQ, PROFILE, waLink, telLink, ESTIMATOR } from '../data.js'
 import { Clip, reduceMotion } from './media.jsx'
 import { SocialIcons } from './Social.jsx'
 import Reach from './Reach.jsx'
-import BrandMark from './Mark.jsx'
+import BrandMark, { Glyph } from './Mark.jsx'
 
 const LINES = [
   'Your wedding, cut like a feature film.',
@@ -46,8 +46,8 @@ export function Faq() {
             <p>The things people usually want to know before sending footage.</p>
           </div>
           <div className="faq-cta">
-            <span className="wa-avatar" aria-hidden="true">A</span>
-            <p><strong>Still have a question?</strong> Ask {PROFILE.first} directly on WhatsApp or call {PROFILE.phoneDisplay}.</p>
+            <span className="wa-avatar" aria-hidden="true"><Glyph rec={false} /></span>
+            <p><strong>Still have a question?</strong> <span className="faq-line">Ask {PROFILE.first} on WhatsApp or call <a href={telLink}>{PROFILE.phoneDisplay}</a></span></p>
             <a className="btn btn-lime btn-sm" href={waLink(`Hi ${PROFILE.first}, I have a question before I send my footage.`)} target="_blank" rel="noopener">Ask on WhatsApp</a>
           </div>
         </div>

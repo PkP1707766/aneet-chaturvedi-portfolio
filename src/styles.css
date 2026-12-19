@@ -828,3 +828,13 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lime); margin
 @media (max-width: 520px) {
   .rt-vis { height: 116px }
 }
+
+/* FAQ help card: one-line contact */
+.faq-cta { container-type: inline-size }
+.faq-cta p { width: 100% }
+.faq-line { display: block; white-space: nowrap; font-size: min(15.5px, 4.2cqi) }
+.faq-line a { color: var(--lime); font-weight: 600; text-decoration: none }
+.faq-line a:hover { text-decoration: underline }
+.faq-cta .wa-avatar .glyph { width: 62%; height: 62% }
+.faq-line { font-size: clamp(12.5px, 4.2cqi, 15.5px) }
+@container (max-width: 280px) { .faq-line { white-space: normal } .faq-line a { white-space: nowrap } }
