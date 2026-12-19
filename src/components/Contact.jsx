@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { FAQ, PROFILE, waLink, telLink, ESTIMATOR } from '../data.js'
-import { Clip, reduceMotion, spot } from './media.jsx'
-import { LOGOS, SocialIcons, channels } from './Social.jsx'
+import { Clip, reduceMotion } from './media.jsx'
+import { SocialIcons } from './Social.jsx'
+import Reach from './Reach.jsx'
 
 const LINES = [
   'Your wedding, cut like a feature film.',
@@ -96,35 +97,7 @@ export function Contact({ form, setForm }) {
           </p>
           <p className="contact-lede">Footage bhejo, baaki mujh pe chhodo. Pick whichever way you like to talk.</p>
 
-          <div className="call-card" onPointerMove={spot}>
-            <span className="call-icon">{LOGOS.phone}</span>
-            <div className="call-body">
-              <small>Call or WhatsApp</small>
-              <a className="big-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
-            </div>
-            <button type="button" className="btn btn-glass btn-sm" onClick={() => copy(PROFILE.phoneDisplay, 'phone')}>{copied === 'phone' ? 'Copied' : 'Copy'}</button>
-          </div>
-
-          <ul className="chan">
-            {channels().map((c) => (
-              <li key={c.id} className={`chan-card chan-${c.id}`} onPointerMove={spot}>
-                <a className="chan-link" href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener' } : {})}>
-                  <span className="chan-logo">{LOGOS[c.id]}</span>
-                  <span className="chan-text">
-                    <strong>{c.name}</strong>
-                    <span className="chan-handle">{c.handle}</span>
-                    <em>{c.action}</em>
-                  </span>
-                  <svg className="chan-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
-                </a>
-                {c.copy && (
-                  <button type="button" className="chan-copy" onClick={() => copy(c.copy, c.id)} aria-label={`Copy ${c.name} address`}>
-                    {copied === c.id ? 'Copied' : 'Copy'}
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
+          <Reach copy={copy} copied={copied} />
         </div>
 
         <form className="msg" onSubmit={(e) => e.preventDefault()}>
