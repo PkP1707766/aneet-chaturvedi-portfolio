@@ -783,3 +783,48 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lime); margin
 .ig-ring span { color: var(--lime) }
 .ig-ring .glyph { width: 60%; height: 60% }
 @media (prefers-reduced-motion: reduce) { .g-rec { animation: none } }
+
+/* Reach v2: four equal tiles, one shared rhythm (head, screen, footer) */
+.reach { gap: 16px }
+.rt-wa, .rt-ig, .rt-x, .rt-mail { min-height: 0; gap: 14px; padding: 18px }
+.rt-vis { position: relative; display: flex; height: 124px; flex: none; border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.05) }
+.rt-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; margin-top: auto }
+.rt-foot .rt-cta { margin: 0; display: inline-flex; align-items: center; gap: 6px }
+.rt-foot .rt-cta::after { content: ''; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: width .3s }
+.rt:hover .rt-foot .rt-cta::after { width: 30px }
+
+/* WhatsApp screen */
+.wa-chat { display: grid; grid-template-rows: auto auto; align-content: center; gap: 8px; padding: 12px; background: radial-gradient(circle at 20% 0, rgba(37,211,102,.14), transparent 60%), #0b141a }
+.wa-chat .b-in { grid-row: 1 }
+.wa-chat .b-typing, .wa-chat .b-out { grid-row: 2; grid-column: 1; margin: 0 }
+
+/* Instagram screen: profile ring + three portrait reels */
+.ig-profile { align-items: center; gap: 12px; padding: 10px 10px 10px 14px }
+.ig-ring { width: 58px; height: 58px }
+.ig-ring span { width: 51px; height: 51px }
+.ig-grid { flex: 1; height: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+.ig-grid i { aspect-ratio: auto; height: 100%; border-radius: 8px }
+.ig-grid i::before { content: ''; position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-35%, -50%); border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent rgba(255,255,255,.85); filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); z-index: 1 }
+.ig-grid i:nth-child(1) { background: linear-gradient(160deg, #fd5949, #d6249f) }
+.ig-grid i:nth-child(2) { background: linear-gradient(160deg, #3b3b46, #1d1d24) }
+.ig-grid i:nth-child(3) { background: linear-gradient(160deg, #285aeb, #d6249f) }
+
+/* X screen: a post preview */
+.x-post { align-items: flex-start; gap: 10px; padding: 14px; background: #000 }
+.x-av { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: var(--on-lime); display: grid; place-items: center }
+.x-av .glyph { width: 64%; height: 64% }
+.x-body { display: grid; gap: 4px; min-width: 0 }
+.x-who { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.x-who small { color: rgba(255,255,255,.55); font-size: 12.5px }
+.x-text { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.88) }
+.x-mark { right: -24px; bottom: -34px; width: 150px; height: 150px; color: rgba(255,255,255,.06) }
+
+/* Email screen: envelope centred */
+.env-stage { align-items: flex-end; justify-content: center; padding-bottom: 14px; background: radial-gradient(circle at 50% 100%, rgba(255,181,71,.2), transparent 65%), rgba(0,0,0,.3) }
+.rt-mail .env { position: relative !important; top: auto; right: auto; margin: 0; width: 104px; height: 66px }
+.rt-mail .env-letter { height: 56px }
+.rt-mail:hover .env-letter { transform: translateY(-30px) }
+
+@media (max-width: 520px) {
+  .rt-vis { height: 116px }
+}

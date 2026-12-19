@@ -89,12 +89,12 @@ export default function Reach({ copy, copied }) {
             <span><strong>WhatsApp</strong><small>{ch.whatsapp.handle}</small></span>
             <Go />
           </span>
-          <span className="wa-chat" aria-hidden="true">
+          <span className="rt-vis wa-chat" aria-hidden="true">
             <span className="b b-in">Hi! Can you edit my wedding film?</span>
             <span className="b b-typing"><i /><i /><i /></span>
             <span className="b b-out">Sure, send the footage link here.</span>
           </span>
-          <span className="rt-cta">Start a chat</span>
+          <span className="rt-foot"><span className="rt-cta">Start a chat</span></span>
         </a>
       )}
 
@@ -107,11 +107,11 @@ export default function Reach({ copy, copied }) {
             <span><strong>Instagram</strong><small>{ch.instagram.handle}</small></span>
             <Go />
           </span>
-          <span className="ig-profile" aria-hidden="true">
+          <span className="rt-vis ig-profile" aria-hidden="true">
             <span className="ig-ring"><span><Glyph rec={false} /></span></span>
-            <span className="ig-grid"><i /><i /><i /><i /><i /><i /></span>
+            <span className="ig-grid"><i /><i /><i /></span>
           </span>
-          <span className="rt-cta">See the latest reels</span>
+          <span className="rt-foot"><span className="rt-cta">See the latest reels</span></span>
         </a>
       )}
 
@@ -125,7 +125,14 @@ export default function Reach({ copy, copied }) {
             <span><strong>X (Twitter)</strong><small>@{s.x}</small></span>
             <Go />
           </span>
-          <span className="rt-cta">Follow along</span>
+          <span className="rt-vis x-post" aria-hidden="true">
+            <span className="x-av"><Glyph rec={false} /></span>
+            <span className="x-body">
+              <span className="x-who"><b>{PROFILE.name}</b> <small>@{s.x}</small></span>
+              <span className="x-text">New edits, before and after grades, and how each cut was made.</span>
+            </span>
+          </span>
+          <span className="rt-foot"><span className="rt-cta">Follow along</span></span>
         </a>
       )}
 
@@ -139,12 +146,14 @@ export default function Reach({ copy, copied }) {
             <span><strong>Email</strong><small>{ch.email.handle}</small></span>
             <Go />
           </span>
-          <span className="env" aria-hidden="true">
-            <span className="env-letter"><b>Video edit enquiry</b><i /><i /></span>
-            <span className="env-front" />
-            <span className="env-flap" />
+          <span className="rt-vis env-stage" aria-hidden="true">
+            <span className="env">
+              <span className="env-letter"><b>Video edit enquiry</b><i /><i /></span>
+              <span className="env-front" />
+              <span className="env-flap" />
+            </span>
           </span>
-          <span className="rt-row">
+          <span className="rt-foot">
             <span className="rt-cta">Send footage links</span>
             <button type="button" className="rt-chip" onClick={() => copy(ch.email.copy, 'email')}>{copied === 'email' ? 'Copied' : 'Copy'}</button>
           </span>
