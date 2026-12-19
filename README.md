@@ -14,16 +14,20 @@ npm run build    # final website "dist/" folder me banegi
 2. Framework **Vite** apne aap select hoga (build `npm run build`, output `dist`) → **Deploy**
 3. Iske baad har push pe site apne aap update ho jayegi
 
+## Link preview
+`public/og.jpg` WhatsApp / Instagram / X pe link bhejne par dikhne wali image hai (1200×630). Domain badlo to `index.html` me `og:url` aur `og:image` bhi badlo.
+
 ## Content kaise badlein
 Sab kuch **`src/data.js`** me hai:
-- **PROFILE** – naam, phone, Instagram / YouTube / email links (khali chhodo to link nahi dikhega)
+- **PROFILE** – naam, phone, aur `socials` me Instagram / X handle, email, YouTube URL (khali chhodo to wo card aur icon nahi dikhega)
 - **REEL** – hero montage aur showreel ke clips
 - **PROJECTS** – har project me `clip`:
   - Mixkit ID (number), ya apni video ka URL / `'/videos/file.mp4'` (file `public/videos/` me daalo)
   - YouTube ke liye `youtube: 'VIDEO_ID'`, Vimeo ke liye `vimeo: 'ID'`
 - **SAMPLE_CONTENT** – asli videos lagane ke baad `false` kar do ("placeholder footage" wali line hat jayegi)
 - **PACKAGES** aur **ESTIMATOR** – apne rates (₹) yahan set karo
-- **SERVICES, TOOLS, PROMISES, PROCESS, FAQ** – text badal sakte ho
+- **SERVICES, PROMISES, PROCESS, FAQ** – text badal sakte ho
+- **TOOLS** – Toolkit section ke software cards (`icon`: pr, ae, resolve, au, ps, capcut)
 
 Abhi ke videos Mixkit ke free stock clips hain (commercial use allowed), placeholder ke taur pe.
 
