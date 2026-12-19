@@ -1,6 +1,38 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FAQ, PROFILE, waLink, telLink, ESTIMATOR } from '../data.js'
-import { Clip } from './media.jsx'
+import { Clip, reduceMotion, spot } from './media.jsx'
+import { LOGOS, SocialIcons, channels } from './Social.jsx'
+
+const LINES = [
+  'Your wedding, cut like a feature film.',
+  'Your podcast, clipped into ten scroll-stopping reels.',
+  'Your brand, sold in thirty seconds.',
+  'Your travel footage, turned into a story.',
+  'Your music, cut on every beat.',
+]
+
+// Types each line, pauses, deletes it, moves to the next
+function useTyper(lines) {
+  const [out, setOut] = useState(lines[0])
+  useEffect(() => {
+    if (reduceMotion()) return
+    let i = 0, n = lines[0].length, deleting = true, t
+    const tick = () => {
+      if (deleting) {
+        n--
+        if (n <= 0) { deleting = false; i = (i + 1) % lines.length; n = 0 }
+      } else {
+        n++
+        if (n >= lines[i].length) { setOut(lines[i]); deleting = true; t = setTimeout(tick, 2400); return }
+      }
+      setOut(lines[i].slice(0, n))
+      t = setTimeout(tick, deleting ? 22 : 45)
+    }
+    t = setTimeout(tick, 2400)
+    return () => clearTimeout(t)
+  }, [lines])
+  return out
+}
 
 export function Faq() {
   return (
@@ -34,7 +66,8 @@ export const DEFAULT_FORM = { name: '', kind: '', msg: '' }
 
 export function Contact({ form, setForm }) {
   const f = { ...DEFAULT_FORM, ...form }
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState('')
+  const typed = useTyper(LINES)
   const set = (k) => (e) => setForm({ ...f, [k]: e.target.value })
   const text = [
     `Hi ${PROFILE.name.split(' ')[0]},${f.name ? ` this is ${f.name}.` : ''}`,
@@ -42,36 +75,56 @@ export function Contact({ form, setForm }) {
     f.msg,
   ].filter(Boolean).join('\n')
 
-  const copy = async () => {
+  const copy = async (value, id) => {
     try {
-      await navigator.clipboard.writeText(PROFILE.phoneDisplay)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch { setCopied(false) }
+      await navigator.clipboard.writeText(value)
+      setCopied(id)
+      setTimeout(() => setCopied(''), 1800)
+    } catch { setCopied('') }
   }
 
-  const s = PROFILE.socials
   return (
     <section className="band contact" id="contact">
       <Clip clip={4632} res={720} className="contact-bg" />
       <span className="contact-shade" />
       <div className="wrap contact-grid">
         <div className="contact-copy">
-          <h2>Footage ready? Let’s cut it.</h2>
-          <p className="contact-lede">Footage bhejo, baaki mujh pe chhodo. Call or WhatsApp with what you shot and when you need it back.</p>
-          <a className="big-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
-          <div className="cta-row">
-            <a className="btn btn-lime" href={waLink(`Hi ${PROFILE.name.split(' ')[0]}, I have a video to edit.`)} target="_blank" rel="noopener">WhatsApp</a>
-            <a className="btn btn-glass" href={telLink}>Call now</a>
-            <button className="btn btn-glass" onClick={copy}>{copied ? 'Number copied' : 'Copy number'}</button>
+          <p className="status"><span className="dot" /> Booking new edits</p>
+          <h2>You hit record. I’ll make them hit replay.</h2>
+          <p className="typer" aria-live="off">
+            <span className="typer-text">{typed}</span><span className="typer-caret" aria-hidden="true" />
+          </p>
+          <p className="contact-lede">Footage bhejo, baaki mujh pe chhodo. Pick whichever way you like to talk.</p>
+
+          <div className="call-card" onPointerMove={spot}>
+            <span className="call-icon">{LOGOS.phone}</span>
+            <div className="call-body">
+              <small>Call or WhatsApp</small>
+              <a className="big-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
+            </div>
+            <button type="button" className="btn btn-glass btn-sm" onClick={() => copy(PROFILE.phoneDisplay, 'phone')}>{copied === 'phone' ? 'Copied' : 'Copy'}</button>
           </div>
-          {(s.instagram || s.youtube || s.email) && (
-            <ul className="socials">
-              {s.instagram && <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a></li>}
-              {s.youtube && <li><a href={s.youtube} target="_blank" rel="noopener">YouTube</a></li>}
-              {s.email && <li><a href={`mailto:${s.email}`}>{s.email}</a></li>}
-            </ul>
-          )}
+
+          <ul className="chan">
+            {channels().map((c) => (
+              <li key={c.id} className={`chan-card chan-${c.id}`} onPointerMove={spot}>
+                <a className="chan-link" href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span className="chan-logo">{LOGOS[c.id]}</span>
+                  <span className="chan-text">
+                    <strong>{c.name}</strong>
+                    <span className="chan-handle">{c.handle}</span>
+                    <em>{c.action}</em>
+                  </span>
+                  <svg className="chan-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                </a>
+                {c.copy && (
+                  <button type="button" className="chan-copy" onClick={() => copy(c.copy, c.id)} aria-label={`Copy ${c.name} address`}>
+                    {copied === c.id ? 'Copied' : 'Copy'}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <form className="msg" onSubmit={(e) => e.preventDefault()}>
@@ -116,7 +169,7 @@ export function Footer() {
         </nav>
         <div className="foot-contact">
           <a className="foot-phone" href={telLink}>{PROFILE.phoneDisplay}</a>
-          <a href={waLink(`Hi ${PROFILE.first}, I have a video to edit.`)} target="_blank" rel="noopener">WhatsApp</a>
+          <SocialIcons />
         </div>
       </div>
       <div className="wrap foot-bottom">

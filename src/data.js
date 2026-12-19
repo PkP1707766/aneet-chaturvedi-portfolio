@@ -14,7 +14,13 @@ export const PROFILE = {
   phone: '917773045546', // country code ke saath, bina + ke (WhatsApp ke liye)
   available: true,
   availabilityText: 'Taking new projects',
-  socials: { instagram: '', youtube: '', email: '' }, // khali = link nahi dikhega
+  // Social handles (khali chhodo to wo card / icon nahi dikhega)
+  socials: {
+    instagram: 'ak_chaturvedi_47',
+    x: 'AKChaturve63229',
+    email: 'akchaturved647@gmail.com',
+    youtube: '', // poora channel URL
+  },
 }
 
 export const waLink = (text = '') =>
